@@ -1,0 +1,32 @@
+name: sistema-escolar
+
+services:
+  postgres:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sistema-escolar:1.0.0
+    container_name: sistema-escolar-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sistema_escolar
+      POSTGRES_USER: admin
+      # Valores locales/demo. Sobreescribir mediante .env.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-Admin123!2026}
+      DIRECTOR_DEMO_PASSWORD: ${DIRECTOR_DEMO_PASSWORD:-Director123!2026}
+      DOCENTE_DEMO_PASSWORD: ${DOCENTE_DEMO_PASSWORD:-Docente123!2026}
+      ALUMNO_DEMO_PASSWORD: ${ALUMNO_DEMO_PASSWORD:-Alumno123!2026}
+      SCHOOL_ENCRYPTION_KEY: ${SCHOOL_ENCRYPTION_KEY:-DemoSoloCambiame_2026_ClaveAES256!}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+volumes:
+  postgres_data:

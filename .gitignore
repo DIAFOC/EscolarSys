@@ -1,0 +1,11 @@
+.env
+/Requirement.md
+/documentacion/reporte.tex
+*.log
+*.aux
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+.DS_Store
